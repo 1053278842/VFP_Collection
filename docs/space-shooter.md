@@ -17,17 +17,21 @@
 
 ## 现在怎么跑
 
+**推荐：用 Release 包**
+
+从 [Release](https://github.com/1053278842/VFP_Collection/releases) 下载 `Space_Shooter-1.0.0.exe`，解压后运行 `Space_Launcher.exe`。启动器会：
+
+1. 把 `game.exe`、`VFP6R*.DLL`、表单和图片复制到 `D:\新建文件夹`；
+2. 启动 `game.exe`；
+3. 提供托盘图标和 `Ctrl+Alt+Q` 退出。
+
+**从仓库运行**
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\run-space-shooter.ps1
 ```
 
-脚本做三件事：
-
-1. 检查 `projects\space-shooter\runtime\` 下的 `VFP6R.DLL`、`VFP6RCHS.DLL`、`VFP6RENU.DLL`；
-2. 把 `projects\space-shooter\src\` 里的表单、图片复制到 `D:\新建文件夹`；
-3. 用 `packaged\game.exe` 启动。
-
-关闭窗口后如果进程还在，用任务管理器结束 `game.exe`；这个老 exe 没有写退出逻辑。
+优先调用 `packaged\Space_Launcher.exe`；如果没有启动器，才走“手动复制到 D 盘”的旧逻辑。
 
 ## 想彻底摆脱 `D:\新建文件夹`
 

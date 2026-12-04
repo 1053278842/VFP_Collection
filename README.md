@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | [贪吃蛇](https://github.com/1053278842/VFP_Snake_Game) | `E:\前作VFP` | VFP 6 源码 + exe | ✅ 可用，独立仓库 + Release |
 | 贪吃蛇（最终版本） | `E:\最终版本` | exe + VFP6 运行时 | ✅ 可运行，与上面同一份打包 |
-| 太空射击 | `E:\VFP初作` | VFP 6 源码 + exe | ⚠️ 补 `VFP6R.DLL`、表单放到 `D:\新建文件夹` 后可运行 |
+| 太空射击 | `E:\VFP初作` | VFP 6 源码 + exe | ✅ 随包启动器自动补齐运行时/表单，可直接玩 |
 | VFP9 | `E:\VFP9` | VFP 9 安装目录/示例 | — 不是项目，未纳入 |
 | JumpFox | `E:\FoxGame` | Unity | — 非 VFP，未纳入 |
 | Tank / Tankgame | `E:\MyGame_Tank`、`E:\Tankgame` | Unity | — 非 VFP，未纳入 |
@@ -28,7 +28,7 @@
 - 原版两个坑：
   1. `start.prg` 写死 `d:/新建文件夹/表单1.scx`，表单不在这个路径就报错；
   2. 打包目录缺 `VFP6R.DLL`，双击提示 `Cannot locate the Microsoft Visual FoxPro support library`。
-- 处理：`runtime/` 已补齐三个 DLL，`scripts/run-space-shooter.ps1` 会把表单复制到 `D:\新建文件夹` 再启动。
+- 处理：`runtime/` 已补齐三个 DLL；`packaged/Space_Launcher.exe` 会自动把表单和 DLL 铺到 `D:\新建文件夹`，再启动 `game.exe`，并提供托盘/`Ctrl+Alt+Q` 退出。Release 里是同一个启动器 + 运行时的自解压包。
 
 详见 [docs/space-shooter.md](docs/space-shooter.md)。
 
@@ -40,11 +40,13 @@
 powershell -ExecutionPolicy Bypass -File scripts\run-space-shooter.ps1
 ```
 
-脚本会：
+或者直接从 [Release](https://github.com/1053278842/VFP_Collection/releases) 下载 `Space_Shooter-1.0.0.exe`，解压后运行 `Space_Launcher.exe`。
 
-1. 检查 `projects\space-shooter\runtime\VFP6R.DLL` 等三个 DLL；
-2. 把 `src` 里的表单和图片复制到 `D:\新建文件夹`（原 exe 写死的位置）；
-3. 启动 `packaged\game.exe`。
+启动器会：
+
+1. 把 `game.exe`、三个 VFP 6 运行时 DLL、表单和图片复制到 `D:\新建文件夹`（原 exe 写死的位置）；
+2. 启动 `game.exe`；
+3. 托盘图标 + `Ctrl+Alt+Q` 可随时退出。
 
 **贪吃蛇**
 
