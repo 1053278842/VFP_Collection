@@ -18,7 +18,7 @@
 | Tank / Tankgame | `E:\MyGame_Tank`、`E:\Tankgame` | Unity | — 非 VFP，未纳入 |
 | Project_Health Bar | `E:\Project_Health Bar` | Unity | — 非 VFP，未纳入 |
 
-> 仍在 E 盘做一次全盘扫描，发现新的 `.pjx`/`.app` 会补进这张表。
+> 扫描方式：对 `E:\` 顶层目录做深度 2 的 `.pjx` 搜索，命中 3 个工程：`E:\VFP初作\...\game.pjx`、`E:\前作VFP\My Game.pjx`、`E:\前作VFP\games2_VFP\YUAN\My Game.pjx`。更深的下载/备份目录没有逐个翻，避免把整块 1TB 盘扫一遍。
 
 ## 太空射击
 

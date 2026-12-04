@@ -1,4 +1,4 @@
-# 运行太空射击：补齐 VFP6 运行时，并把表单放到原 exe 写死的 D:\新建文件夹
+﻿# 运行太空射击：补齐 VFP6 运行时，并把表单放到原 exe 写死的 D:\新建文件夹
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $proj = Join-Path $root 'projects\space-shooter'
