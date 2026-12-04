@@ -1,0 +1,7 @@
+﻿*.fxp
+*.FXP
+*.err
+*.ERR
+FOXUSER.*
+Thumbs.db
+.DS_Store
